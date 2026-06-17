@@ -1,21 +1,22 @@
 @echo off
 chcp 65001 >nul
-echo 🐱 小猫学运营 - 启动服务
+echo =============================
+echo   Cat Learn Ops Server
 echo =============================
 echo.
-cd /d "%~dp0server"
 
-:: 检查 node_modules 是否存在，不存在才安装
-if not exist "node_modules\" (
-    echo 📦 首次启动，安装依赖中...
+set SERVER_DIR=%~dp0server
+
+if not exist "%SERVER_DIR%\node_modules\" (
+    echo [1/2] Installing dependencies...
+    cd /d "%SERVER_DIR%"
     call npm install
-    echo.
 ) else (
-    echo ✅ 依赖已安装，跳过 npm install
-    echo.
+    echo [1/2] Dependencies ready.
 )
 
-echo 🚀 启动服务器...
+echo [2/2] Starting server...
+cd /d "%SERVER_DIR%"
 node index.js
-echo.
+
 pause
