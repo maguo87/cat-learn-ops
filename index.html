@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐱 小猫学运营</title>
+  <meta name="description" content="🐱 小猫学运营 - 从零到求职的完整学习路径">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="js/api.js"></script>
+  <script src="assets/data.js"></script>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">🐱 <span>产品运营成长记</span></div>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="菜单">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">首页</a></li>
+      <li><a href="notes/index.html">学习笔记</a></li>
+      <li><a href="diary/index.html">学习日志</a></li>
+      <li><a href="resources/index.html">资源导航</a></li>
+      <li><a href="career/index.html">求职中心</a></li>
+      <li id="userDisplay" style="font-size:13px;color:#C68642;font-weight:500;display:none;"></li>
+      <li><a href="#" onclick="doLogout()" style="font-size:13px;">退出</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="hero">
+    <h1>你好，我是正在转行产品运营的学习者 🐱</h1>
+    <p>这里记录我从零开始学习产品运营的全过程。每天学一点，把知识变成能力，把能力变成作品集。</p>
+    <span class="hero-tag">🎯 目标：产品运营</span>
+  </div>
+
+  <!-- 快速记录 -->
+  <div class="quick-form">
+    <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">✏️ 今天学了什么？</h3>
+    <textarea id="quickLogContent" placeholder="比如：看完了产品运营入门课前两章，理解了产品生命周期和运营在不同阶段的工作重点..."></textarea>
+    <div class="form-row">
+      <select id="quickLogTag">
+        <option value="产品运营">#产品运营</option>
+        <option value="用户研究">#用户研究</option>
+        <option value="数据分析">#数据分析</option>
+        <option value="A/B测试">#A/B测试</option>
+        <option value="跨境电商">#跨境电商</option>
+        <option value="面试准备">#面试准备</option>
+      </select>
+      <input type="number" id="quickLogDuration" placeholder="学了多久？" style="width: 100px;" min="0" max="480">
+      <span style="font-size: 13px; color: #6b7280;">分钟</span>
+      <button class="btn btn-small" onclick="quickLog()">记录</button>
+    </div>
+  </div>
+
+  <!-- 技能树 + 统计 -->
+  <div class="card-grid">
+    <div class="card">
+      <h3>🧠 产品运营技能树</h3>
+      <div id="skill-list"></div>
+      <p style="margin-top: 12px; font-size: 13px; color: #9ca3af;">
+        去 <a href="notes/index.html">学习笔记</a> 学完知识点，这里自动更新 💪
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>📊 学习统计</h3>
+      <div id="stats-container">
+        <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 120px;">
+            <div class="stat-block">
+              <div class="stat-number" id="statDays">0</div>
+              <div class="stat-label">累计学习天数</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-number" id="statEntries">0</div>
+              <div class="stat-label">学习记录总数</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-number" id="statMinutes">0</div>
+              <div class="stat-label">总学习时长（分钟）</div>
+            </div>
+          </div>
+          <div class="progress-ring-wrap" id="progressRing"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 最近日志 -->
+  <div class="card" style="margin-bottom: 32px;">
+    <h3>📝 最近学习日志</h3>
+    <div id="recent-logs">
+      <div class="empty-state"><p>还没有学习记录，试试上面那个「今天学了什么」输入框！</p></div>
+    </div>
+  </div>
+
+  <!-- 最近资源 -->
+  <div class="card" style="margin-bottom: 32px;">
+    <h3>🔗 最近收藏的资源</h3>
+    <div id="recent-resources">
+      <div class="empty-state"><p>还没有收藏资源，去 <a href="resources/index.html">资源导航</a> 页面添加吧</p></div>
+    </div>
+  </div>
+
+  <!-- 数据管理 -->
+  <div style="text-align: center; margin-bottom: 32px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+    <button class="btn btn-outline btn-small" onclick="handleExport()">📥 导出全部数据</button>
+    <button class="btn btn-outline btn-small" onclick="document.getElementById('importFile').click()">📤 导入数据</button>
+    <input type="file" id="importFile" accept=".json" style="display: none;" onchange="handleImport(event)">
+    <button class="btn btn-outline btn-small" onclick="handleReset()" style="color:#ef4444;border-color:#ef4444;">⚠ 重置全部数据</button>
+  </div>
+
+</div>
+
+<div class="paw-divider">🐾 🐾 🐾 🐾 🐾</div>
+<div class="footer">🐱 小猫学运营 · 从零开始，每天进步一点点</div>
+
+<script>
+  // ===== 使用 data.js 统一数据层 =====
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('nav-open');
+  }
+
+  // ===== 快速记录 =====
+  function quickLog() {
+    const content = document.getElementById('quickLogContent').value.trim();
+    const tag = document.getElementById('quickLogTag').value;
+    const duration = parseInt(document.getElementById('quickLogDuration').value) || 0;
+
+    if (!content) { showToast('请写点内容再记录～'); return; }
+
+    addDiaryEntry({
+      id: Date.now(),
+      date: new Date().toISOString().split('T')[0],
+      content: content,
+      tag: tag,
+      duration: duration
+    });
+
+    document.getElementById('quickLogContent').value = '';
+    document.getElementById('quickLogDuration').value = '';
+    showToast('✅ 已记录！');
+    refreshDashboard();
+  }
+
+  // ===== 进度环 =====
+  function renderProgressRing(totalTopics, learnedCount) {
+    const container = document.getElementById('progressRing');
+    const pct = totalTopics > 0 ? Math.round((learnedCount / totalTopics) * 100) : 0;
+    const radius = 48;
+    const circumference = 2 * Math.PI * radius;
+    const offset = circumference - (pct / 100) * circumference;
+
+    container.innerHTML = `
+      <svg width="130" height="130" viewBox="0 0 130 130">
+        <circle cx="65" cy="65" r="${radius}" fill="none" stroke="#e5e7eb" stroke-width="8"/>
+        <circle cx="65" cy="65" r="${radius}" fill="none" stroke="#C68642" stroke-width="8"
+          stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"
+          stroke-linecap="round" transform="rotate(-90 65 65)"
+          style="transition: stroke-dashoffset 0.8s ease;"/>
+        <text x="65" y="58" text-anchor="middle" class="progress-ring-text">${pct}%</text>
+        <text x="65" y="78" text-anchor="middle" class="progress-ring-sub">整体进度</text>
+      </svg>
+    `;
+  }
+
+  // ===== 加载技能树 =====
+  function loadSkillTree() {
+    fetch('data/skills-product.json')
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById('skill-list');
+        const skills = data.skills;
+        const learnedTopics = getLearnedTopics(); // data.js 同步函数
+
+        let totalTopicsAll = 0, totalLearnedAll = 0;
+        let html = '';
+
+        skills.forEach(skill => {
+          const topics = skill.topics || [];
+          const learnedCount = topics.filter(t => t.noteId && learnedTopics.includes(t.noteId)).length;
+          const totalCount = topics.filter(t => t.noteId).length;
+          const progress = totalCount > 0 ? Math.round((learnedCount / totalCount) * 100) : 0;
+
+          totalTopicsAll += totalCount;
+          totalLearnedAll += learnedCount;
+
+          html += `<div class="skill-item">`;
+          html += `<div class="skill-header"><span class="skill-name">${skill.name}</span><span class="skill-pct">${progress}%</span></div>`;
+          html += `<div class="skill-bar"><div class="skill-fill" style="width: ${progress}%"></div></div>`;
+
+          if (topics.length > 0) {
+            html += `<div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px;">`;
+            topics.forEach(t => {
+              const isLearned = t.noteId && learnedTopics.includes(t.noteId);
+              const linkUrl = t.noteId ? `notes/index.html#note-${t.noteId}` : '#';
+              html += `<a href="${linkUrl}" style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;text-decoration:none;${isLearned ? 'background:#d1fae5;color:#059669;' : 'background:#f3f4f6;color:#6b7280;'}">${isLearned ? '✅' : '○'} ${t.name}</a>`;
+            });
+            html += `</div>`;
+          }
+          html += `</div>`;
+        });
+
+        container.innerHTML = html;
+        renderProgressRing(totalTopicsAll, totalLearnedAll);
+      })
+      .catch(() => {
+        document.getElementById('skill-list').innerHTML = '<p style="color:#9ca3af;font-size:14px;">技能数据加载中...</p>';
+      });
+  }
+
+  // ===== 刷新首页 =====
+  function refreshDashboard() {
+    const entries = getDiaryEntries();
+    const resources = getResources();
+
+    const uniqueDays = new Set(entries.map(e => e.date)).size;
+    const totalMinutes = entries.reduce((sum, e) => sum + (e.duration || 0), 0);
+    document.getElementById('statDays').textContent = uniqueDays;
+    document.getElementById('statEntries').textContent = entries.length;
+    document.getElementById('statMinutes').textContent = totalMinutes;
+
+    // 最近5条日志
+    const rc = document.getElementById('recent-logs');
+    if (entries.length === 0) {
+      rc.innerHTML = '<div class="empty-state"><p>还没有学习记录，试试上面那个「今天学了什么」输入框！</p></div>';
+    } else {
+      let html = '';
+      entries.slice(0, 5).forEach(e => {
+        html += `<div style="padding:12px 0;border-bottom:1px solid #f3f4f6;">
+          <div style="font-size:12px;color:#9ca3af;margin-bottom:4px;">${e.date}${e.duration ? ' · '+e.duration+'分钟' : ''} <span class="log-tag">#${e.tag||'产品运营'}</span></div>
+          <div style="font-size:14px;color:#374151;">${e.content}</div>
+        </div>`;
+      });
+      if (entries.length > 5) html += '<div style="padding:8px 0;text-align:center;"><a href="diary/index.html" style="font-size:13px;">查看全部 →</a></div>';
+      rc.innerHTML = html;
+    }
+
+    // 最近3条资源
+    const rr = document.getElementById('recent-resources');
+    if (resources.length === 0) {
+      rr.innerHTML = '<div class="empty-state"><p>还没有收藏资源，去 <a href="resources/index.html">资源导航</a> 页面添加吧</p></div>';
+    } else {
+      let html = '';
+      resources.slice(0, 3).forEach(r => {
+        html += `<div style="padding:10px 0;border-bottom:1px solid #f3f4f6;">
+          <a href="${r.url}" target="_blank" rel="noopener" style="font-size:14px;font-weight:500;">${r.name}</a>
+          <div style="font-size:13px;color:#6b7280;margin-top:2px;">${r.description||''}</div>
+        </div>`;
+      });
+      if (resources.length > 3) html += '<div style="padding:8px 0;text-align:center;"><a href="resources/index.html" style="font-size:13px;">查看全部 →</a></div>';
+      rr.innerHTML = html;
+    }
+  }
+
+  // ===== 数据管理 =====
+  function handleExport() {
+    exportAllData();
+    showToast('✅ 数据已导出！');
+  }
+
+  function handleImport(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const data = JSON.parse(e.target.result);
+        importAllData(data);
+        showToast('✅ 数据已导入！');
+        refreshDashboard();
+        loadSkillTree();
+      } catch(err) { showToast('导入失败，文件格式不对'); }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  }
+
+  function handleReset() {
+    if (!confirm('确定要删除所有学习数据吗？建议先导出备份。')) return;
+    if (!confirm('再次确认：真的要清空吗？此操作不可恢复！')) return;
+    resetAllData();
+    showToast('已重置，刷新页面可恢复预置资源');
+    refreshDashboard();
+    loadSkillTree();
+  }
+
+  // ===== 初始化 =====
+  (async function init() {
+    if (typeof API !== 'undefined' && API.isLoggedIn && API.isLoggedIn()) {
+      await initAfterLogin();
+      const disp = document.getElementById('userDisplay');
+      if (disp) { disp.style.display = 'inline'; disp.textContent = '👤 ' + API.getEmail(); }
+    } else {
+      initPresetResources();
+    }
+    loadSkillTree();
+    refreshDashboard();
+  })();
+</script>
+
+</body>
+</html>

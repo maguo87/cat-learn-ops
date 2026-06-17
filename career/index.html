@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>求职中心 - 🐱 小猫学运营</title>
+  <meta name="description" content="🐱 小猫学运营 - 从零到求职的完整学习路径">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../js/api.js"></script>
+  <script src="../assets/data.js"></script>
+  <style>
+    .resume-section { margin-bottom: 24px; }
+    .resume-section h4 { font-size: 15px; font-weight: 600; color: #C68642; margin-bottom: 8px; border-bottom: 1px solid #EDD9C6; padding-bottom: 4px; }
+    .resume-section p, .resume-section li { font-size: 14px; color: #4A3728; line-height: 1.7; }
+    .resume-section ul { padding-left: 20px; }
+    .interview-qa { background: #FFF8F0; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+    .interview-q { font-weight: 600; font-size: 14px; color: #3E2723; margin-bottom: 6px; }
+    .interview-a { font-size: 13px; color: #4A3728; line-height: 1.7; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 500; margin-right: 4px; margin-bottom: 4px; }
+    .badge-blue { background: #eff6ff; color: #2563eb; }
+    .badge-green { background: #d1fae5; color: #059669; }
+    .badge-yellow { background: #fef3c7; color: #d97706; }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">🐱 <span>产品运营成长记</span></div>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="菜单">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">首页</a></li>
+      <li><a href="../notes/index.html">学习笔记</a></li>
+      <li><a href="../diary/index.html">学习日志</a></li>
+      <li><a href="../resources/index.html">资源导航</a></li>
+      <li><a href="index.html" class="active">求职中心</a></li>
+      <li id="userDisplay" style="font-size:13px;color:#C68642;font-weight:500;display:none;"></li>
+      <li><a href="#" onclick="doLogout()" style="font-size:13px;">退出</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>🎯 求职中心</h1>
+    <p>简历、技能图谱、面试笔记 —— 你的求职弹药库。</p>
+  </div>
+
+  <!-- 简历 -->
+  <div class="card" style="margin-bottom:24px;">
+    <h3 style="display:flex;justify-content:space-between;align-items:center;">
+      📄 我的简历
+      <button class="btn btn-small" onclick="window.print()" style="font-size:12px;">🖨 打印/导出PDF</button>
+    </h3>
+    <div class="resume-section">
+      <h4>个人信息</h4>
+      <p>姓名：XXX ｜ 求职意向：产品运营（初级/实习） ｜ 城市：XXX</p>
+      <p>📧 邮箱：your-email@example.com ｜ 🔗 本网站：你的GitHub Pages地址</p>
+    </div>
+    <div class="resume-section">
+      <h4>技能概览</h4>
+      <p>
+        <span class="badge badge-blue">产品运营</span><span class="badge badge-blue">用户分层</span><span class="badge badge-blue">数据分析</span><span class="badge badge-blue">A/B测试</span><span class="badge badge-blue">活动策划</span><span class="badge badge-green">SQL（学习中）</span><span class="badge badge-green">Excel</span><span class="badge badge-yellow">跨境电商（辅助）</span>
+      </p>
+    </div>
+    <div class="resume-section">
+      <h4>学习经历</h4>
+      <p><strong>产品运营自学计划</strong> · 2026.06 - 至今</p>
+      <ul>
+        <li>系统学习产品运营知识：产品生命周期、AARRR模型、用户分层、A/B测试、活动运营</li>
+        <li>搭建个人学习网站，记录每日学习日志并整理知识库</li>
+        <li>收集并维护产品运营学习资源库（14+精选资源）</li>
+        <li>学习数据分析基础：SQL查询、Excel数据透视、常用运营指标体系</li>
+      </ul>
+    </div>
+    <div class="resume-section">
+      <h4>项目/模拟练习</h4>
+      <ul>
+        <li><strong>模拟项目①：某社交App用户分层运营方案</strong> —— 基于RFM模型划分用户群，设计差异化触达策略</li>
+        <li><strong>模拟项目②：DAU下降分析复盘</strong> —— 按渠道/地区/用户群拆解数据，定位流失原因并提出解决方案</li>
+        <li><strong>模拟项目③：A/B测试方案设计</strong> —— 针对注册转化率优化设计实验方案</li>
+      </ul>
+    </div>
+    <div class="resume-section">
+      <h4>自我评价</h4>
+      <p>零基础转行产品运营，自学能力强。已搭建个人学习网站，持续记录学习过程。对数据敏感，习惯用框架思维分析问题。希望能从初级运营岗位起步，用实际工作证明能力。</p>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <!-- 技能图谱 -->
+    <div class="card">
+      <h3>🧠 产品运营技能图谱</h3>
+      <p style="font-size:14px;color:#8D7B68;">面试官一眼看到你的能力地图。去 <a href="../notes/index.html">学习笔记</a> 学完知识点自动更新。</p>
+      <div id="skill-radar" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- 面试笔记 -->
+    <div class="card">
+      <h3>📝 产品运营面试高频题</h3>
+      <p style="font-size:14px;color:#8D7B68;">每道题附带回答框架，面试前翻一遍。</p>
+      <div style="margin-top:16px;">
+        <div class="interview-qa"><div class="interview-q">Q: 你怎么理解产品运营？</div><div class="interview-a"><strong>回答框架：</strong>产品运营是连接产品和用户的桥梁。核心工作是拉新→促活→留存→变现→传播。日常节奏是"看数据→找问题→想办法→做实验→看结果→循环"。</div></div>
+        <div class="interview-qa"><div class="interview-q">Q: 如果DAU突然下降了20%，你怎么分析？</div><div class="interview-a"><strong>回答框架：</strong>①确认数据（排除技术原因）→ ②拆维度（渠道/地区/用户群）→ ③查外部（竞品/行业）→ ④查内部（版本/服务器/活动）→ ⑤定方案。</div></div>
+        <div class="interview-qa"><div class="interview-q">Q: 怎么做用户分层？</div><div class="interview-a"><strong>回答框架：</strong>用RFM模型——R(最近消费时间)、F(消费频次)、M(消费金额)。分成8类用户，不同策略触达。核心：不要平均分配运营资源。</div></div>
+        <div class="interview-qa"><div class="interview-q">Q: 你做过哪些提升留存的策略？</div><div class="interview-a"><strong>回答框架：</strong>先找出流失节点，分析流失前的用户行为。设计引导策略：新手引导、push提醒、签到打卡、个性化推荐。每做一个策略就跑A/B测试验证。</div></div>
+        <div class="interview-qa"><div class="interview-q">Q: 说说你常用的产品，它的运营策略是什么？</div><div class="interview-a"><strong>回答框架：</strong>选一个熟悉的产品，从AARRR五个环节分析。然后指出一个改进点展示你的思考。</div></div>
+        <div class="interview-qa"><div class="interview-q">Q: 你没有任何运营经验，为什么我们要招你？</div><div class="interview-a"><strong>回答框架：</strong>坦诚承认零经验，但强调：①系统学习了XX天（展示本网站）②做过模拟项目（运营方案/A/B测试/数据分析）③学习能力和执行力（搭建网站本身就是证明）。</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="paw-divider">🐾 🐾 🐾 🐾 🐾</div>
+<div class="footer">🐱 小猫学运营 · 从零开始，每天进步一点点</div>
+
+<script>
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('nav-open');
+  }
+
+  // 加载技能图谱
+  function loadSkillRadar() {
+    fetch('../data/skills-product.json')
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById('skill-radar');
+        const learnedTopics = getLearnedTopics(); // data.js 同步函数
+        let html = '';
+
+        data.skills.forEach(skill => {
+          const topics = skill.topics || [];
+          const learnedCount = topics.filter(t => t.noteId && learnedTopics.includes(t.noteId)).length;
+          const totalCount = topics.filter(t => t.noteId).length;
+          const progress = totalCount > 0 ? Math.round((learnedCount / totalCount) * 100) : 0;
+
+          html += `<div class="skill-item" style="margin-bottom:16px;">`;
+          html += `<div class="skill-header"><span class="skill-name">${skill.name}</span><span class="skill-pct">${progress}%</span></div>`;
+          html += `<div class="skill-bar"><div class="skill-fill" style="width:${progress}%"></div></div>`;
+          html += `<div style="margin-top:4px;font-size:12px;color:#9ca3af;">${topics.map(t => { const isLearned = t.noteId && learnedTopics.includes(t.noteId); return (isLearned?'✅':'○')+' '+t.name; }).join(' · ')}</div>`;
+          html += `</div>`;
+        });
+
+        container.innerHTML = html;
+      })
+      .catch(() => { document.getElementById('skill-radar').innerHTML = '<p style="color:#9ca3af;">技能数据加载中...</p>'; });
+  }
+
+  (async function init() {
+    if (typeof API !== 'undefined' && API.isLoggedIn && API.isLoggedIn()) {
+      await initAfterLogin();
+      const disp = document.getElementById('userDisplay');
+      if (disp) { disp.style.display = 'inline'; disp.textContent = '👤 ' + API.getEmail(); }
+    }
+    loadSkillRadar();
+  })();
+</script>
+
+</body>
+</html>

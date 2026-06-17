@@ -1,0 +1,601 @@
+﻿/* ===== 全局设置 - 🐱 美拉德小猫 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #3E2723;
+  background: #FFF8F0;
+  line-height: 1.6;
+}
+
+a {
+  color: #C68642;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ===== 顶部导航 ===== */
+.nav {
+  background: #fff;
+  border-bottom: 1px solid #EDD9C6;
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nav-logo {
+  font-weight: 700;
+  font-size: 18px;
+  color: #3E2723;
+}
+
+.nav-logo span {
+  color: #C68642;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #8D7B68;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover {
+  color: #C68642;
+}
+
+.nav-links a.active {
+  color: #C68642;
+  border-bottom-color: #C68642;
+  text-decoration: none;
+}
+
+/* ===== 导航栏汉堡菜单 ===== */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ===== 主体内容容器 ===== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* ===== 页面标题区 ===== */
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #8D7B68;
+  font-size: 15px;
+}
+
+/* ===== Hero 区域 ===== */
+.hero {
+  background: linear-gradient(135deg, #7C4A28 0%, #C68642 50%, #D4A574 100%);
+  color: #fff;
+  border-radius: 12px;
+  padding: 40px 36px;
+  margin-bottom: 32px;
+}
+
+.hero h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: 16px;
+  opacity: 0.9;
+  max-width: 600px;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* ===== 卡片网格 ===== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #3E2723;
+}
+
+.card p {
+  font-size: 14px;
+  color: #8D7B68;
+  margin-bottom: 12px;
+}
+
+/* ===== 技能进度条 ===== */
+.skill-item {
+  margin-bottom: 14px;
+}
+
+.skill-item:last-child {
+  margin-bottom: 0;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.skill-name {
+  font-weight: 500;
+  color: #4A3728;
+}
+
+.skill-pct {
+  color: #8D7B68;
+}
+
+.skill-bar {
+  height: 6px;
+  background: #F0E6D8;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #D4A574, #C68642);
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+/* ===== 快速记录框 ===== */
+.quick-form {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  margin-bottom: 20px;
+}
+
+.quick-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #EDD9C6;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 80px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.quick-form textarea:focus {
+  border-color: #C68642;
+}
+
+.quick-form .form-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.quick-form .form-row select,
+.quick-form .form-row input[type="number"],
+.quick-form .form-row input[type="date"] {
+  padding: 8px 12px;
+  border: 1px solid #EDD9C6;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+
+.quick-form .form-row select:focus,
+.quick-form .form-row input[type="number"]:focus,
+.quick-form .form-row input[type="date"]:focus {
+  border-color: #C68642;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 20px;
+  background: #C68642;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: #A0522D;
+}
+
+.btn-small {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #C68642;
+  border: 1px solid #C68642;
+}
+
+.btn-outline:hover {
+  background: #FEF3E2;
+}
+
+.btn-danger {
+  background: #ef4444;
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+}
+
+/* ===== 成功提示 ===== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #10b981;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== 日志条目 ===== */
+.diary-entry {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.diary-entry .entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 8px;
+}
+
+.diary-entry .entry-date {
+  font-size: 13px;
+  color: #B8A08E;
+}
+
+.diary-entry .entry-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.diary-entry .entry-content {
+  font-size: 14px;
+  color: #4A3728;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.diary-entry .entry-duration {
+  font-size: 13px;
+  color: #8D7B68;
+  margin-top: 8px;
+}
+
+.diary-entry .entry-delete {
+  background: none;
+  border: none;
+  color: #B8A08E;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px;
+  line-height: 1;
+}
+
+.diary-entry .entry-delete:hover {
+  color: #ef4444;
+}
+
+.timeline-empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: #B8A08E;
+}
+
+.timeline-empty p {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+/* ===== 资源卡片 ===== */
+.resource-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.resource-card .res-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.resource-card .res-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.resource-card .res-desc {
+  font-size: 13px;
+  color: #8D7B68;
+  margin-top: 4px;
+}
+
+.resource-card .res-meta {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #B8A08E;
+  flex-wrap: wrap;
+}
+
+.resource-card .res-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.resource-card .res-actions select {
+  padding: 4px 8px;
+  border: 1px solid #EDD9C6;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.category-label {
+  display: inline-block;
+  background: #FEF3E2;
+  color: #C68642;
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 10px;
+  margin-right: 6px;
+}
+
+.category-label.ecommerce {
+  background: #ECFDF5;
+  color: #059669;
+}
+
+.category-label.general {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+/* ===== 资源分组 ===== */
+.resource-group {
+  margin-bottom: 32px;
+}
+
+.resource-group h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #EDD9C6;
+}
+
+/* ===== 学习统计数字块 ===== */
+.stat-block {
+  margin-bottom: 16px;
+}
+
+.stat-block:last-child {
+  margin-bottom: 0;
+}
+
+.stat-number {
+  font-size: 28px;
+  font-weight: 700;
+  color: #C68642;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #8D7B68;
+}
+
+/* ===== 表单输入（通用） ===== */
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #EDD9C6;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: #C68642;
+}
+
+/* ===== 日志标签 ===== */
+.log-tag {
+  display: inline-block;
+  background: #FEF3E2;
+  color: #C68642;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: 8px;
+}
+
+/* ===== 状态点 ===== */
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.status-dot.unread { background: #D4C5B8; }
+.status-dot.reading { background: #f59e0b; }
+.status-dot.done { background: #10b981; }
+
+/* ===== 空状态 ===== */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: #B8A08E;
+}
+
+.empty-state p {
+  font-size: 14px;
+}
+
+/* ===== 页脚 ===== */
+.footer {
+  text-align: center;
+  padding: 32px 24px;
+  color: #B8A08E;
+  font-size: 13px;
+  border-top: 1px solid #EDD9C6;
+}
+
+/* ===== 🐾 小猫爪装饰 ===== */
+.paw-divider {
+  text-align: center;
+  color: #D4A574;
+  font-size: 14px;
+  margin: 16px 0;
+  letter-spacing: 8px;
+  opacity: 0.6;
+}
+
+/* ===== 进度环 ===== */
+.progress-ring-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.progress-ring-text {
+  font-size: 28px;
+  font-weight: 700;
+  fill: #C68642;
+}
+
+.progress-ring-sub {
+  font-size: 11px;
+  fill: #8D7B68;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 640px) {
+  .nav-toggle {
+    display: block;
+  }
+  .nav-inner {
+    flex-wrap: wrap;
+  }
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 0;
+  }
+  .nav-links.nav-open {
+    display: flex;
+  }
+  .hero {
+    padding: 28px 20px;
+  }
+  .hero h1 {
+    font-size: 24px;
+  }
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}

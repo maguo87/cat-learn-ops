@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学习资源 - 🐱 小猫学运营</title>
+  <meta name="description" content="🐱 小猫学运营 - 从零到求职的完整学习路径">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../js/api.js"></script>
+  <script src="../assets/data.js"></script>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">🐱 <span>产品运营成长记</span></div>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="菜单">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">首页</a></li>
+      <li><a href="../notes/index.html">学习笔记</a></li>
+      <li><a href="../diary/index.html">学习日志</a></li>
+      <li><a href="index.html" class="active">资源导航</a></li>
+      <li><a href="../career/index.html">求职中心</a></li>
+      <li id="userDisplay" style="font-size:13px;color:#C68642;font-weight:500;display:none;"></li>
+      <li><a href="#" onclick="doLogout()" style="font-size:13px;">退出</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="page-header">
+    <h1>🔗 学习资源导航</h1>
+    <p>精选产品运营学习资源，按学习路线分三个阶段。不用到处找，这里就是入口。</p>
+  </div>
+
+  <!-- 添加资源表单 -->
+  <div class="quick-form">
+    <h3 style="font-size:16px;font-weight:600;margin-bottom:12px;">➕ 添加你自己的资源</h3>
+    <div class="form-row" style="margin-top:0;">
+      <input type="text" id="resUrl" class="form-input" placeholder="粘贴任意网址（博客/视频/GitHub/文章都可以）" style="flex:1;">
+      <button class="btn" onclick="fetchPageInfo()" id="btnFetch">自动抓取</button>
+    </div>
+    <p style="font-size:12px;color:#9ca3af;margin-top:6px;">支持 GitHub 仓库、普通网页链接。抓取失败可以手动填写。</p>
+    <!-- 预览区 -->
+    <div id="resPreview" style="display:none;margin-top:12px;padding:12px;background:#f8f9fa;border-radius:8px;">
+      <div style="font-weight:600;font-size:14px;" id="previewName"></div>
+      <div style="font-size:13px;color:#6b7280;margin-top:4px;" id="previewDesc"></div>
+      <div style="font-size:12px;color:#9ca3af;margin-top:4px;" id="previewMeta"></div>
+      <div class="form-row" style="margin-top:8px;">
+        <select id="resCategory"><option value="产品运营">🎯 产品运营</option><option value="跨境电商">🌍 跨境电商</option><option value="通用技能">🧰 通用技能</option></select>
+        <select id="resPhase"><option value="阶段一：入门认知">📗 阶段一</option><option value="阶段二：核心技能">📘 阶段二</option><option value="阶段三：求职实战">📙 阶段三</option></select>
+        <select id="resDifficulty"><option value="入门">⭐ 入门</option><option value="进阶">⭐⭐ 进阶</option><option value="实战">⭐⭐⭐ 实战</option></select>
+        <button class="btn btn-small" onclick="confirmAddResource()">确认添加</button>
+        <button class="btn btn-small btn-outline" onclick="cancelPreview()">取消</button>
+      </div>
+    </div>
+    <!-- 手动添加 -->
+    <div id="manualAdd" style="display:none;margin-top:12px;padding:12px;background:#f8f9fa;border-radius:8px;">
+      <div style="font-size:13px;color:#6b7280;margin-bottom:8px;">自动抓取失败，请手动填写：</div>
+      <input type="text" id="manualName" class="form-input" placeholder="资源名称" style="margin-bottom:8px;">
+      <input type="text" id="manualDesc" class="form-input" placeholder="简短描述（可选）" style="margin-bottom:8px;">
+      <div class="form-row">
+        <select id="manualCategory"><option value="产品运营">🎯 产品运营</option><option value="跨境电商">🌍 跨境电商</option><option value="通用技能">🧰 通用技能</option></select>
+        <select id="manualPhase"><option value="阶段一：入门认知">📗 阶段一</option><option value="阶段二：核心技能">📘 阶段二</option><option value="阶段三：求职实战">📙 阶段三</option></select>
+        <select id="manualDifficulty"><option value="入门">⭐ 入门</option><option value="进阶">⭐⭐ 进阶</option><option value="实战">⭐⭐⭐ 实战</option></select>
+        <button class="btn btn-small" onclick="confirmManualAdd()">确认添加</button>
+        <button class="btn btn-small btn-outline" onclick="cancelManual()">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 筛选 -->
+  <div style="margin-bottom:24px;display:flex;gap:8px;flex-wrap:wrap;">
+    <button class="btn btn-small" onclick="filterResources('all')" id="filter-all" style="background:#C68642;color:#fff;">全部</button>
+    <button class="btn btn-small btn-outline" onclick="filterResources('阶段一：入门认知')" id="filter-阶段一：入门认知">📗 入门认知</button>
+    <button class="btn btn-small btn-outline" onclick="filterResources('阶段二：核心技能')" id="filter-阶段二：核心技能">📘 核心技能</button>
+    <button class="btn btn-small btn-outline" onclick="filterResources('阶段三：求职实战')" id="filter-阶段三：求职实战">📙 求职实战</button>
+    <button class="btn btn-small btn-outline" onclick="handleExport()" style="margin-left:auto;">📥 导出资源</button>
+  </div>
+
+  <!-- 资源列表 -->
+  <div id="resourceList">
+    <div class="timeline-empty"><p>还没有资源</p><p style="font-size:13px;">贴一个网址试试！</p></div>
+  </div>
+
+</div>
+
+<div class="paw-divider">🐾 🐾 🐾 🐾 🐾</div>
+<div class="footer">🐱 小猫学运营 · 从零开始，每天进步一点点</div>
+
+<script>
+  let currentFilter = 'all';
+  let pendingData = null;
+  let pendingManualUrl = null;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('nav-open');
+  }
+
+  // ===== 自动抓取 =====
+  async function fetchPageInfo() {
+    const url = document.getElementById('resUrl').value.trim();
+    if (!url) { showToast('请粘贴一个网址'); return; }
+    if (getResources().some(r => r.url === url)) { showToast('这个资源已经添加过了'); return; }
+
+    document.getElementById('resPreview').style.display = 'none';
+    document.getElementById('manualAdd').style.display = 'none';
+    const btn = document.getElementById('btnFetch');
+    btn.textContent = '抓取中...'; btn.disabled = true;
+
+    const githubMatch = url.match(/github\.com\/([^/]+)\/([^/\s?#]+)/);
+
+    try {
+      if (githubMatch) {
+        const owner = githubMatch[1];
+        const repo = githubMatch[2].replace(/\.git$/, '');
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`);
+        if (!res.ok) throw new Error('GitHub API failed');
+        const data = await res.json();
+        pendingData = { url, name: data.full_name, description: data.description || '暂无描述', meta: `⭐ ${data.stargazers_count} · ${data.language || '未知'}` };
+      } else {
+        try {
+          const urlObj = new URL(url);
+          pendingData = { url, name: urlObj.hostname.replace('www.', ''), description: url, meta: '' };
+        } catch(e) { throw new Error('invalid url'); }
+      }
+
+      if (pendingData) {
+        document.getElementById('previewName').textContent = pendingData.name;
+        document.getElementById('previewDesc').textContent = pendingData.description;
+        document.getElementById('previewMeta').textContent = pendingData.meta || '';
+        document.getElementById('resPreview').style.display = 'block';
+        document.getElementById('manualAdd').style.display = 'none';
+        showToast('✅ 已抓取，请选择分类后确认');
+      }
+    } catch(err) {
+      document.getElementById('resPreview').style.display = 'none';
+      document.getElementById('manualAdd').style.display = 'block';
+      pendingManualUrl = url;
+      document.getElementById('manualName').value = '';
+      document.getElementById('manualDesc').value = '';
+      showToast('自动抓取失败，请手动填写');
+    }
+
+    btn.textContent = '自动抓取'; btn.disabled = false;
+  }
+
+  function confirmAddResource() {
+    if (!pendingData) return;
+    const resource = {
+      ...pendingData,
+      id: 'r_' + Date.now(),
+      category: document.getElementById('resCategory').value,
+      phase: document.getElementById('resPhase').value,
+      difficulty: document.getElementById('resDifficulty').value,
+      status: '未读',
+      addedAt: new Date().toISOString().split('T')[0]
+    };
+    addResource(resource);
+    document.getElementById('resUrl').value = '';
+    document.getElementById('resPreview').style.display = 'none';
+    pendingData = null;
+    showToast('✅ 已添加！');
+    renderAll();
+  }
+
+  function cancelPreview() {
+    document.getElementById('resPreview').style.display = 'none';
+    pendingData = null;
+  }
+
+  function confirmManualAdd() {
+    const name = document.getElementById('manualName').value.trim();
+    if (!name) { showToast('请至少填资源名称'); return; }
+    const url = pendingManualUrl || document.getElementById('resUrl').value.trim();
+    addResource({
+      id: 'r_' + Date.now(),
+      url, name,
+      description: document.getElementById('manualDesc').value.trim() || url,
+      meta: '',
+      category: document.getElementById('manualCategory').value,
+      phase: document.getElementById('manualPhase').value,
+      difficulty: document.getElementById('manualDifficulty').value,
+      status: '未读',
+      addedAt: new Date().toISOString().split('T')[0]
+    });
+    document.getElementById('resUrl').value = '';
+    document.getElementById('manualAdd').style.display = 'none';
+    pendingManualUrl = null;
+    showToast('✅ 已添加！');
+    renderAll();
+  }
+
+  function cancelManual() {
+    document.getElementById('manualAdd').style.display = 'none';
+    pendingManualUrl = null;
+  }
+
+  // ===== 更新/删除/筛选 =====
+  function updateStatus(id, newStatus) {
+    const resources = getResources();
+    const r = resources.find(r => r.id === id);
+    if (r) { r.status = newStatus; updateResources(resources); renderAll(); }
+  }
+
+  function deleteResource(id) {
+    if (!confirm('确定删除吗？')) return;
+    removeResource(id);
+    showToast('已删除');
+    renderAll();
+  }
+
+  function filterResources(filter) {
+    currentFilter = filter;
+    document.querySelectorAll('[id^="filter-"]').forEach(b => { b.style.background = 'transparent'; b.style.color = '#C68642'; });
+    const btn = document.getElementById('filter-' + (filter === 'all' ? 'all' : filter));
+    if (btn) { btn.style.background = '#C68642'; btn.style.color = '#fff'; }
+    renderAll();
+  }
+
+  function handleExport() {
+    const data = getResources();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '学习资源_' + new Date().toISOString().split('T')[0] + '.json';
+    a.click();
+    showToast('✅ 已导出！');
+  }
+
+  // ===== 渲染 =====
+  function renderAll() {
+    let resources = getResources();
+    const container = document.getElementById('resourceList');
+
+    if (currentFilter !== 'all') {
+      resources = resources.filter(r => r.phase === currentFilter);
+    }
+
+    if (resources.length === 0) {
+      container.innerHTML = '<div class="timeline-empty"><p>这个阶段还没有资源</p><p style="font-size:13px;">贴一个网址试试！</p></div>';
+      return;
+    }
+
+    const phaseOrder = ['阶段一：入门认知', '阶段二：核心技能', '阶段三：求职实战'];
+    const grouped = {};
+    phaseOrder.forEach(p => { grouped[p] = []; });
+    resources.forEach(r => {
+      const phase = r.phase || '阶段一：入门认知';
+      if (!grouped[phase]) grouped[phase] = [];
+      grouped[phase].push(r);
+    });
+
+    let html = '';
+    phaseOrder.forEach(phase => {
+      const items = grouped[phase];
+      if (items.length === 0) return;
+      html += `<div class="resource-group"><h3>${phase}</h3>`;
+      items.forEach(r => {
+        const statusLabels = { '未读':'📖 未读', '在读':'🔄 在读', '学完':'✅ 学完', '已实践':'🚀 已实践' };
+        const diffStars = { '入门':'⭐', '进阶':'⭐⭐', '实战':'⭐⭐⭐' };
+        html += `
+          <div class="resource-card">
+            <div class="res-header">
+              <div style="flex:1;">
+                <div class="res-name">
+                  <span class="category-label ${r.category==='跨境电商'?'ecommerce':r.category==='通用技能'?'general':''}">${r.category}</span>
+                  <a href="${r.url}" target="_blank" rel="noopener">${r.name}</a>
+                </div>
+                <div class="res-desc">${r.description}</div>
+                <div class="res-meta">
+                  ${r.meta ? '<span>'+r.meta+'</span>' : ''}
+                  <span>${diffStars[r.difficulty]||r.difficulty}</span>
+                  <span>📅 ${r.addedAt}</span>
+                  <span>${statusLabels[r.status]||'📖 未读'}</span>
+                </div>
+              </div>
+            </div>
+            <div class="res-actions">
+              <select onchange="updateStatus('${r.id}', this.value)">
+                <option value="未读" ${r.status==='未读'?'selected':''}>📖 未读</option>
+                <option value="在读" ${r.status==='在读'?'selected':''}>🔄 在读</option>
+                <option value="学完" ${r.status==='学完'?'selected':''}>✅ 学完</option>
+                <option value="已实践" ${r.status==='已实践'?'selected':''}>🚀 已实践</option>
+              </select>
+              <button class="btn btn-small btn-danger" onclick="deleteResource('${r.id}')">删除</button>
+            </div>
+          </div>`;
+      });
+      html += '</div>';
+    });
+
+    container.innerHTML = html;
+  }
+
+  // ===== 初始化 =====
+  (async function init() {
+    if (typeof API !== 'undefined' && API.isLoggedIn && API.isLoggedIn()) {
+      await initAfterLogin();
+      const disp = document.getElementById('userDisplay');
+      if (disp) { disp.style.display = 'inline'; disp.textContent = '👤 ' + API.getEmail(); }
+    } else {
+      initPresetResources();
+    }
+    filterResources('all');
+  })();
+</script>
+
+</body>
+</html>

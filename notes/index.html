@@ -1,0 +1,598 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学习笔记 - 🐱 小猫学运营</title>
+  <meta name="description" content="🐱 小猫学运营 - 从零到求职的完整学习路径">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../js/api.js"></script>
+  <script src="../assets/data.js"></script>
+  <style>
+    /* ===== 笔记页专用布局 ===== */
+    .notes-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .notes-sidebar {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 80px;
+    }
+
+    .notes-sidebar h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .toc-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 8px 12px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 13px;
+      color: #4b5563;
+      border-radius: 6px;
+      font-family: inherit;
+      transition: all 0.15s;
+      margin-bottom: 2px;
+    }
+
+    .toc-item:hover {
+      background: #FEF3E2;
+      color: #C68642;
+    }
+
+    .toc-item.active {
+      background: #C68642;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .toc-item .toc-check {
+      float: right;
+      font-size: 14px;
+    }
+
+    .toc-item.learned {
+      color: #059669;
+    }
+
+    .toc-item.learned .toc-check {
+      opacity: 1;
+    }
+
+    /* ===== 笔记内容卡片 ===== */
+    .note-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 32px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      scroll-margin-top: 80px;
+    }
+
+    .note-card h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1a1a2e;
+    }
+
+    .note-card .note-subtitle {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 24px;
+    }
+
+    .note-section {
+      margin-bottom: 20px;
+    }
+
+    .note-section h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #C68642;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .note-section p, .note-section ul {
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.8;
+    }
+
+    .note-section ul {
+      padding-left: 20px;
+    }
+
+    .note-section li {
+      margin-bottom: 4px;
+    }
+
+    .note-example {
+      background: #fefce8;
+      border-left: 3px solid #eab308;
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #713f12;
+      line-height: 1.7;
+    }
+
+    .note-example::before {
+      content: '💡 举个例子：';
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .learn-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      background: #fff;
+      border: 2px solid #10b981;
+      color: #10b981;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: inherit;
+      font-weight: 500;
+      transition: all 0.2s;
+      margin-top: 16px;
+    }
+
+    .learn-btn:hover {
+      background: #10b981;
+      color: #fff;
+    }
+
+    .learn-btn.learned-btn {
+      background: #10b981;
+      color: #fff;
+      border-color: #10b981;
+    }
+
+    .learn-btn.learned-btn:hover {
+      background: #059669;
+      border-color: #059669;
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .notes-layout {
+        grid-template-columns: 1fr;
+      }
+      .notes-sidebar {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 12px;
+        overflow-x: auto;
+      }
+      .notes-sidebar h3 {
+        width: 100%;
+        margin-bottom: 4px;
+      }
+      .toc-item {
+        width: auto;
+        font-size: 12px;
+        padding: 6px 10px;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- ========== 顶部导航 ========== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">🐱 <span>产品运营成长记</span></div>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="菜单">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">首页</a></li>
+      <li><a href="index.html" class="active">学习笔记</a></li>
+      <li><a href="../diary/index.html">学习日志</a></li>
+      <li><a href="../resources/index.html">资源导航</a></li>
+      <li><a href="../career/index.html">求职中心</a></li>
+      <li id="userDisplay" style="font-size:13px;color:#C68642;font-weight:500;display:none;"></li>
+      <li><a href="#" onclick="doLogout()" style="font-size:13px;">退出</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>📚 产品运营学习笔记</h1>
+    <p>大白话讲运营，零基础也能看懂。每个知识点点开详细看，学完了打勾，首页技能树自动更新。</p>
+  </div>
+
+  <div class="notes-layout">
+    <!-- 左侧目录 -->
+    <aside class="notes-sidebar" id="sidebar">
+      <h3>📑 知识点目录</h3>
+      <!-- 由JS动态生成 -->
+    </aside>
+
+    <!-- 右侧内容 -->
+    <div id="noteContent">
+      <!-- 由JS动态生成 -->
+    </div>
+  </div>
+</div>
+
+<div class="paw-divider">🐾 🐾 🐾 🐾 🐾</div><div class="footer">🐱 小猫学运营 · 从零开始，每天进步一点点</div>
+
+<script>
+  // ===== 知识点数据 =====
+  const NOTES_DATA = [
+    {
+      id: 'what-is-ops',
+      title: '1. 什么是产品运营',
+      icon: '🎯',
+      sections: [
+        {
+          heading: '是什么',
+          content: '产品运营就是那个"让产品被更多人用、用得更爽、用了还回来"的人。产品经理负责把产品做出来，运营负责把产品推出去、让用户留下来。'
+        },
+        {
+          heading: '为什么重要',
+          content: '好产品不会自动找到用户。运营是产品和用户之间的桥梁——没有运营，再好的产品也可能没人知道、没人用、用了就走。'
+        },
+        {
+          heading: '怎么用',
+          content: '运营的日常工作可以总结成六个字：看数据 → 找问题 → 想办法 → 做实验 → 看效果 → 重复。具体来说：每天早上打开数据看板，看各项指标有没有异常；发现哪个指标掉了，分析原因；想出解决方案（做个活动？改个文案？换个渠道？）；小范围测试一下；看数据有没有变好；好了就放大，不好就继续试。'
+        },
+        {
+          heading: '举个例子',
+          isExample: true,
+          content: '假设你是一个社交App的运营。周一早上打开数据面板发现DAU（日活跃用户数）比上周跌了15%。你开始排查：是不是周末出了bug？翻后台发现没有。是不是竞品搞了大活动？查了一下竞品也没动静。看了下数据拆分：新用户没少，但老用户留存率跌了。进一步看是3天前上线的新版本改了一个功能入口，老用户找不到常用功能了。你赶紧拉上产品和技术开了个紧急会议，把入口改了回来，还做了一个"教你用新功能"的弹窗引导。两天后DAU恢复了。这个过程就是运营的日常。'
+        }
+      ]
+    },
+    {
+      id: 'product-lifecycle',
+      title: '2. 产品生命周期',
+      icon: '🔄',
+      sections: [
+        {
+          heading: '是什么',
+          content: '每个产品都像人一样有生命阶段：出生（导入期）→ 成长（成长期）→ 壮年（成熟期）→ 衰老（衰退期）。运营在每个阶段做的事情完全不一样。'
+        },
+        {
+          heading: '为什么重要',
+          content: '很多运营新人犯的最大错误就是：在产品衰退期还拼命拉新。这就像给一个快死的植物浇水而不是施肥。搞清楚产品在哪个阶段，才能做对的事情。'
+        },
+        {
+          heading: '怎么用——四个阶段对照',
+          content: `<ul>
+            <li><strong>导入期（冷启动）</strong>：找种子用户验证产品有没有人用。运营重点是：找到第一批愿意尝试的人，收集反馈，帮产品迭代。别急着花大钱拉新，产品还没验证就拉人是浪费。</li>
+            <li><strong>成长期</strong>：产品验证通过了，开始快速扩张。运营重点是：花钱/做活动/做内容拉新用户，关注增长率和获客成本。</li>
+            <li><strong>成熟期</strong>：用户量大了但增速放缓。运营重点是：留存和变现。想办法让老用户不流失，同时从现有用户身上赚钱。</li>
+            <li><strong>衰退期</strong>：用户开始流失。运营重点是：挽回老用户，或者找到新的增长点转型。</li>
+          </ul>`
+        },
+        {
+          heading: '举个例子',
+          isExample: true,
+          content: '抖音：导入期在大学里找种子用户拍短视频验证好不好玩；成长期大规模投放广告和明星入驻疯狂拉新；成熟期推直播带货和抖音商城变现，用算法死磕留存，让你刷得停不下来。小红书：早期靠海淘购物攻略吸引种子用户（导入期）→ 邀请明星/KOL入驻快速拉新（成长期）→ 现在主要做电商变现和社区留存（成熟期）。'
+        }
+      ]
+    },
+    {
+      id: 'aarrr',
+      title: '3. AARRR 海盗模型',
+      icon: '🏴‍☠️',
+      sections: [
+        {
+          heading: '是什么',
+          content: 'AARRR是用户从"不认识你"到"帮你拉人"的五个阶段的首字母缩写。这是运营最核心的分析框架，面试必考。五个阶段：Acquisition（获取）→ Activation（激活）→ Retention（留存）→ Revenue（变现）→ Referral（传播）。'
+        },
+        {
+          heading: '为什么重要',
+          content: '这五个环节就像一条水管，任何一个环节漏水，你的增长就漏掉了。运营的工作就是发现哪个环节在漏水，然后补上。面试官问"你怎么做增长"时，最好的回答就是用AARRR框架拆解。'
+        },
+        {
+          heading: '怎么用——五个环节拆解',
+          content: `<ul>
+            <li><strong>Acquisition 获取</strong>：用户从哪来？搜索、信息流广告、朋友推荐、应用商店、地推传单... 你要知道每个渠道拉来多少人、花了多少钱、来的用户质量好不好。</li>
+            <li><strong>Activation 激活</strong>：用户第一次用觉得有用吗？注册不等于激活。真正激活是用户完成了"啊哈时刻"——比如抖音看了第一个好玩的视频，淘宝下了第一单。你要定义你产品的"啊哈时刻"是什么。</li>
+            <li><strong>Retention 留存</strong>：用户明天还回来吗？这是运营最重要的指标。次日留存、7日留存、30日留存，层层往下掉是正常的，但掉多少是可以优化的。</li>
+            <li><strong>Revenue 变现</strong>：怎么赚钱？广告、会员订阅、卖东西、收手续费... 不同的产品有不同的变现方式。</li>
+            <li><strong>Referral 传播</strong>：用户愿不愿意推荐给别人？老带新是最便宜的获客方式。拼多多"帮我砍一刀"就是经典的传播机制。</li>
+          </ul>`
+        },
+        {
+          heading: '举个例子',
+          isExample: true,
+          content: '用AARRR分析一个知识付费App的困境：<br><br>获取端：每天投5000块信息流广告带来200个下载，CPA=25元，还行。<br>激活端：200个下载里只有80个完成了注册，120个下了没注册就走了。激活率40%，偏低！<br>留存端：80个注册用户里，第2天回来的只有16个（次日留存20%），太低了！<br>变现端：16个留存用户里有1个买了课，客单价99元。单用户价值太低。<br>传播端：几乎没人分享。<br><br>分析结论：最大的问题在激活和留存。与其继续花钱拉新（获取），不如先把激活和留存做好。这就是AARRR帮你找到"漏水的环节"。'
+        }
+      ]
+    },
+    {
+      id: 'user-segmentation',
+      title: '4. 用户分层与 RFM 模型',
+      icon: '👥',
+      sections: [
+        {
+          heading: '是什么',
+          content: '不是所有用户都一样。有的人天天买你的东西，有的人三个月没来了。用户分层就是把用户分成不同群体，对不同群体用不同的运营策略。RFM是最经典的分层模型：R(Recency)最近一次消费时间、F(Frequency)消费频次、M(Monetary)消费金额。'
+        },
+        {
+          heading: '为什么重要',
+          content: '给所有用户发一样的优惠券 = 浪费钱。给从不消费的人发"满1000减10"没用，给高价值用户发"全场5折"血亏。分层的核心是：把对的运营动作用在对的人身上。'
+        },
+        {
+          heading: '怎么用——RFM八类用户',
+          content: `<ul>
+            <li><strong>重要价值用户</strong>（R近 F高 M高）：最近常来，频次高，花得多 → 重点维护，给VIP待遇</li>
+            <li><strong>重要发展用户</strong>（R近 F低 M高）：最近来了但频次低 → 想办法提升复购频次</li>
+            <li><strong>重要保持用户</strong>（R远 F高 M高）：以前很活跃但最近没来了 → 发召回优惠券</li>
+            <li><strong>重要挽留用户</strong>（R远 F低 M高）：曾经花得多但很久不来了 → 强利益召回，再不回来就流失了</li>
+            <li><strong>一般价值用户</strong>（R近 F高 M低）：常来但花的少 → 做升级引导，推高客单价</li>
+            <li><strong>一般发展用户</strong>（R近 F低 M低）：新用户，频次和金额都低 → 做新手引导和首单优惠</li>
+            <li><strong>一般保持用户</strong>（R远 F高 M低）：以前常来但不花钱，最近不来了 → 低优先级，群发消息就行</li>
+            <li><strong>一般挽留用户</strong>（R远 F低 M低）：所有指标都低 → 基本可以放弃了，别浪费运营资源</li>
+          </ul>`
+        },
+        {
+          heading: '举个例子',
+          isExample: true,
+          content: '你是一个电商App的运营，给三类用户发不同的推送：<br><br>给"重要价值用户"发："感谢你的支持！送你一张专属满200减30的券，仅限今天。"（不让利太多，他知道你的价值）<br><br>给"重要挽留用户"发："好久不见！送你一张满99减50的大额券，回来看看吧！"（大让利先召回）<br><br>给"一般发展用户"发："新人专属！首单立减20元，快来挑一件喜欢的吧！"（推动首次消费）<br><br>三种用户，三种策略，这就是用户分层。'
+        }
+      ]
+    },
+    {
+      id: 'ab-testing',
+      title: '5. A/B 测试与增长实验',
+      icon: '🧪',
+      sections: [
+        {
+          heading: '是什么',
+          content: '同时上线两个版本给不同用户看，看哪个效果好。比如把按钮放左边（A版）和放右边（B版），同时给各50%的用户看，看哪个点击率高。这就是A/B测试。'
+        },
+        {
+          heading: '为什么重要',
+          content: '运营最忌讳"我觉得这样好"。你觉得红色的按钮更好，实际上可能蓝色点击率更高。A/B测试就是用数据说话，而不是用感觉。面试官问"你做过什么实验"时，你要能说出完整的实验设计和结论。'
+        },
+        {
+          heading: '怎么用——A/B测试四步法',
+          content: `<ul>
+            <li><strong>第一步：定假设</strong>——不是"改一下看看"，而是有明确假设。比如"把注册按钮从灰色改成蓝色，点击率会提升10%，因为蓝色更显眼。"</li>
+            <li><strong>第二步：设计实验</strong>——一次只测一个变量！如果同时改了颜色、位置、文案，你根本不知道是哪个因素起作用了。</li>
+            <li><strong>第三步：跑够时间</strong>——样本量要够大，时间要够长。至少跑一周覆盖工作日和周末的用户行为差异。100个用户的结果不能信。</li>
+            <li><strong>第四步：解读结果</strong>——B版点击率高了5%，但统计上显著吗？如果p值>0.05，这个差异可能只是运气。</li>
+          </ul>`
+        },
+        {
+          heading: '举个例子',
+          isExample: true,
+          content: '某电商App假设"在商品详情页加'已卖出XX件'的文案，下单转化率会提升"。<br><br>实验设计：A版（原版）vs B版（加"已卖出XX件"），随机分50%流量，只改这一个变量。<br>跑了7天，B版转化率3.8%，A版3.2%，提升了18.75%。<br>p值=0.02，统计显著，结论可靠。<br><br>上线后一个月整体GMV提升了12%。这就是一个完整、漂亮的A/B测试案例。面试时讲这个，面试官会觉得你懂数据。'
+        }
+      ]
+    },
+    {
+      id: 'dau-analysis',
+      title: '6. DAU下降怎么分析',
+      icon: '📉',
+      sections: [
+        {
+          heading: '是什么',
+          content: 'DAU（日活跃用户数）是运营最重要看的指标之一。DAU突然跌了，运营第一反应应该是：别慌，先拆解。'
+        },
+        {
+          heading: '为什么重要',
+          content: '这是面试最高频的问题："如果DAU突然下降了20%，你怎么分析？"面试官不是要一个正确答案，他要看你的分析框架和思维方式。'
+        },
+        {
+          heading: '怎么用——分析框架',
+          content: `<ul>
+            <li><strong>第一步：确认是不是真的跌了</strong>——数据统计有没有问题？埋点是不是坏了？昨天是不是节假日？先排除技术原因和周期性波动。</li>
+            <li><strong>第二步：拆维度找问题</strong>——按渠道拆（哪个渠道的用户少了？）、按地区拆（哪个城市/国家掉了？）、按用户群拆（新用户少了还是老用户不回来了？）、按版本拆（是不是新版本有问题？）</li>
+            <li><strong>第三步：外部排查</strong>——竞品是不是搞了大活动？行业是不是出了什么新闻？应用商店政策变了？</li>
+            <li><strong>第四步：内部排查</strong>——最近上线了什么改动？有没有服务器宕机？有没有运营活动结束了？</li>
+            <li><strong>第五步：定方案</strong>——找到原因后，针对性出解决方案并持续监控恢复情况。</li>
+          </ul>`
+        },
+        {
+          heading: '举个例子',
+          isExample: true,
+          content: '某社交App的DAU周五突然跌了25%。<br><br>第一步：确认数据。不是统计错误，是真的跌了。<br>第二步：按维度拆。按渠道看，所有渠道都跌了。按地区看，华南地区跌得最厉害（-40%）。按用户群看，老用户留存暴跌，新用户正常。<br>第三步：查外部。发现竞品在华南搞了一场大型线下活动。<br>第四步：查内部。发现一周前上线的新版本在华南地区出现了兼容性问题，部分安卓机闪退。<br><br>结论：竞品活动 + 版本bug叠加导致DAU暴跌。方案：紧急修复bug发版 + 做一场针对华南用户的拉回活动。这就是标准的DAU下降分析思路。'
+        }
+      ]
+    },
+    {
+      id: 'campaign-ops',
+      title: '7. 活动运营全流程',
+      icon: '🎪',
+      sections: [
+        {
+          heading: '是什么',
+          content: '活动运营就是策划和执行一场面向用户的运营活动，目的是拉新、促活、冲收入或者做品牌。一个完整的活动运营要经历：定目标 → 想玩法 → 算成本 → 盯数据 → 写复盘。'
+        },
+        {
+          heading: '为什么重要',
+          content: '活动是运营最直接的"产出"。面试时你如果说"我策划过XXX活动，带来了XXX效果"，比说"我懂运营"有说服力一百倍。而且活动运营的完整流程能体现你的策划能力、数据分析能力和复盘能力。'
+        },
+        {
+          heading: '怎么用——活动运营五步法',
+          content: `<ul>
+            <li><strong>第一步：定目标</strong>——拉新？促活？冲GMV？目标要可量化："活动期间新增注册用户2万"而不是"让更多人知道我们"。</li>
+            <li><strong>第二步：想玩法</strong>——签到打卡、抽奖转盘、拼团优惠、限时秒杀、邀请有礼... 玩法要匹配目标：拉新用邀请有礼，促活用签到打卡，冲GMV用限时优惠。</li>
+            <li><strong>第三步：算成本</strong>——奖品预算多少？渠道推广费用多少？人力成本？预期ROI多少？如果花的比赚的多，老板不会批。</li>
+            <li><strong>第四步：盯数据</strong>——活动上线后每小时看一次数据：参与人数、转化率、成本消耗速度。发现异常立刻调整，不要等活动结束才发现问题。</li>
+            <li><strong>第五步：写复盘</strong>——活动结束后必须写复盘：目标完成率、做对了什么、做错了什么、下次怎么改进。复盘写得好的运营，成长速度是别人的三倍。</li>
+          </ul>`
+        },
+        {
+          heading: '举个例子',
+          isExample: true,
+          content: '某知识付费App的运营策划了一场"7天学习打卡"活动。<br><br>目标：提升7日留存率从15%到25%。<br>玩法：用户连续7天每天学习15分钟即可获得一张30元优惠券。<br>成本：预计1000人完成，30元×1000=3万元优惠券成本，加上推送通知成本几乎为0。<br>数据：活动期间每天推送提醒，第3天有200人断了打卡，运营及时发了"断了一天也能补"的规则调整通知，挽回了120人。最终860人完成，7日留存率提升到28%。<br>复盘：玩法简单有效，但"连续7天"门槛偏高（流失了75%的参与用户），下次可以改成"7天内累计5天"降低门槛。'
+        }
+      ]
+    },
+    {
+      id: 'metrics',
+      title: '8. 运营常用指标速查',
+      icon: '📊',
+      sections: [
+        {
+          heading: '是什么',
+          content: '运营每天盯的数据指标。你不需要把所有指标背下来，但要知道每类指标有哪些、代表什么含义、高了/低了意味着什么。'
+        },
+        {
+          heading: '为什么重要',
+          content: '数据是运营的语言。和产品经理、技术、老板沟通时，你说"这个功能很好"没有说服力，你说"这个功能让次日留存提升了5个百分点"就有说服力。面试官想看你能不能"用数据说话"。'
+        },
+        {
+          heading: '怎么用——指标分类速查',
+          content: `<ul>
+            <li><strong>拉新指标</strong>：新增用户数、渠道来源占比、CAC（单个用户获取成本）、下载量、注册转化率</li>
+            <li><strong>活跃指标</strong>：DAU（日活跃用户）、MAU（月活跃用户）、DAU/MAU（用户粘性，越高越好）、人均使用时长、人均启动次数</li>
+            <li><strong>留存指标</strong>：次日留存率、7日留存率、30日留存率——这三个是运营最重要的指标，面试必问</li>
+            <li><strong>变现指标</strong>：ARPU（每用户平均收入）、ARPPU（每付费用户平均收入）、LTV（用户生命周期价值）、付费率、GMV（成交总额）</li>
+            <li><strong>传播指标</strong>：邀请率、K因子（一个用户平均带来几个新用户，>1说明在病毒式增长）、分享率</li>
+          </ul>`
+        },
+        {
+          heading: '举个例子',
+          isExample: true,
+          content: '面试官问："你怎么判断一个产品健不健康？"<br><br>你可以这样回答："我主要看三个维度的指标：<br>1. 增长维度——DAU是不是在涨？新用户是不是在持续进来？<br>2. 留存维度——次日留存和7日留存是多少？如果留存一直在跌，说明产品本身有问题，光拉新没用。<br>3. 变现维度——ARPU和LTV是多少？LTV/CAC大于3才说明商业模式成立。<br><br>比如一个社交App，DAU 100万，次日留存40%，7日留存20%，LTV/CAC=4。我的判断是：留存还可以优化（次日40%偏低，好的社交App能做到50%+），但商业模式是健康的（LTV/CAC>3）。下一步应该重点优化新手引导提升激活和留存，而不是盲目扩大投放。"<br><br>这个回答展示了你有框架、有判断、有落地思路。'
+        }
+      ]
+    }
+  ];
+
+  // ===== 学习进度管理（使用 data.js 统一数据层） =====
+  function toggleLearned(noteId) {
+    const learned = toggleLearnedTopic(noteId); // data.js 提供的同步函数，返回 true=刚学完
+    renderAll();
+    showToast(learned ? '✅ 学完了！首页技能树已更新' : '已取消标记');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // ===== 渲染 =====
+  function renderAll() {
+    const learned = getLearnedTopics(); // data.js 同步函数，直接读 localStorage
+    const completedCount = NOTES_DATA.filter(n => learned.includes(n.id)).length;
+    const totalCount = NOTES_DATA.length;
+
+    // 渲染目录
+    const sidebar = document.getElementById('sidebar');
+    let tocHtml = '<h3>📑 知识点目录</h3>';
+    tocHtml += `<p style="font-size:12px;color:#9ca3af;margin-bottom:8px;">已学完 ${completedCount}/${totalCount}</p>`;
+    NOTES_DATA.forEach(note => {
+      const isLearned = learned.includes(note.id);
+      tocHtml += `
+        <button class="toc-item${isLearned ? ' learned' : ''}" onclick="scrollToNote('${note.id}')">
+          ${note.icon} ${note.title}
+          <span class="toc-check">${isLearned ? '✅' : ''}</span>
+        </button>
+      `;
+    });
+    sidebar.innerHTML = tocHtml;
+
+    // 渲染内容
+    const content = document.getElementById('noteContent');
+    let contentHtml = '';
+    NOTES_DATA.forEach(note => {
+      const isLearned = learned.includes(note.id);
+      contentHtml += `<div class="note-card" id="note-${note.id}">`;
+      contentHtml += `<h2>${note.icon} ${note.title}</h2>`;
+      contentHtml += `<div class="note-subtitle">${isLearned ? '✅ 已学完' : '📖 学习中'}</div>`;
+
+      note.sections.forEach(sec => {
+        if (sec.isExample) {
+          contentHtml += `<div class="note-example">${sec.content}</div>`;
+        } else {
+          contentHtml += `<div class="note-section">`;
+          contentHtml += `<h4>${sec.heading === '是什么' ? '❓' : sec.heading === '为什么重要' ? '❗' : sec.heading === '怎么用' ? '🔧' : ''} ${sec.heading}</h4>`;
+          contentHtml += `<p>${sec.content}</p>`;
+          contentHtml += `</div>`;
+        }
+      });
+
+      contentHtml += `
+        <button class="learn-btn${isLearned ? ' learned-btn' : ''}" onclick="toggleLearned('${note.id}')">
+          ${isLearned ? '✅ 已学完（点击取消）' : '✅ 我学完了'}
+        </button>
+      `;
+      contentHtml += '</div>';
+    });
+    content.innerHTML = contentHtml;
+  }
+
+  function scrollToNote(id) {
+    const el = document.getElementById('note-' + id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+      document.querySelectorAll('.toc-item').forEach(item => item.classList.remove('active'));
+      const btns = document.querySelectorAll('.toc-item');
+      btns.forEach(btn => {
+        if (btn.textContent.includes(id)) btn.classList.add('active');
+      });
+    }
+  }
+
+  // ===== 导航切换 =====
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('nav-open');
+  }
+
+  // ===== 页面初始化 =====
+  (async function init() {
+    // 从服务器拉取最新数据（如果已登录）
+    if (typeof API !== 'undefined' && API.isLoggedIn && API.isLoggedIn()) {
+      await initAfterLogin();
+      // 显示用户邮箱
+      const disp = document.getElementById('userDisplay');
+      if (disp) { disp.style.display = 'inline'; disp.textContent = '👤 ' + API.getEmail(); }
+    } else {
+      // 未登录也确保预置资源
+      initPresetResources();
+    }
+    renderAll();
+  })();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

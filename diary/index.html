@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学习日志 - 🐱 小猫学运营</title>
+  <meta name="description" content="🐱 小猫学运营 - 从零到求职的完整学习路径">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../js/api.js"></script>
+  <script src="../assets/data.js"></script>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">🐱 <span>产品运营成长记</span></div>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="菜单">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">首页</a></li>
+      <li><a href="../notes/index.html">学习笔记</a></li>
+      <li><a href="index.html" class="active">学习日志</a></li>
+      <li><a href="../resources/index.html">资源导航</a></li>
+      <li><a href="../career/index.html">求职中心</a></li>
+      <li id="userDisplay" style="font-size:13px;color:#C68642;font-weight:500;display:none;"></li>
+      <li><a href="#" onclick="doLogout()" style="font-size:13px;">退出</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="page-header">
+    <h1>📝 学习日志</h1>
+    <p>你所有的学习记录都在这里，按时间排列。每天学完顺手记一笔。</p>
+  </div>
+
+  <!-- 快速统计 -->
+  <div style="display: flex; gap: 20px; margin-bottom: 24px; flex-wrap: wrap;">
+    <div style="background:#fff;border-radius:10px;padding:16px 24px;box-shadow:0 1px 3px rgba(0,0,0,0.06);flex:1;min-width:120px;">
+      <div style="font-size:24px;font-weight:700;color:#C68642;" id="dTotal">0</div>
+      <div style="font-size:13px;color:#8D7B68;">总记录数</div>
+    </div>
+    <div style="background:#fff;border-radius:10px;padding:16px 24px;box-shadow:0 1px 3px rgba(0,0,0,0.06);flex:1;min-width:120px;">
+      <div style="font-size:24px;font-weight:700;color:#C68642;" id="dDays">0</div>
+      <div style="font-size:13px;color:#8D7B68;">学习天数</div>
+    </div>
+    <div style="background:#fff;border-radius:10px;padding:16px 24px;box-shadow:0 1px 3px rgba(0,0,0,0.06);flex:1;min-width:120px;">
+      <div style="font-size:24px;font-weight:700;color:#C68642;" id="dMinutes">0</div>
+      <div style="font-size:13px;color:#8D7B68;">总学习时长（分钟）</div>
+    </div>
+  </div>
+
+  <!-- 写新日志 -->
+  <div class="quick-form">
+    <h3 style="font-size:16px;font-weight:600;margin-bottom:12px;">✏️ 写一条新记录</h3>
+    <textarea id="entryContent" placeholder="今天学了什么？有什么收获和感想？"></textarea>
+    <div class="form-row">
+      <input type="date" id="entryDate" style="padding:8px 12px;border:1px solid #EDD9C6;border-radius:6px;font-size:13px;font-family:inherit;">
+      <select id="entryTag">
+        <option value="产品运营">#产品运营</option>
+        <option value="用户研究">#用户研究</option>
+        <option value="数据分析">#数据分析</option>
+        <option value="A/B测试">#A/B测试</option>
+        <option value="跨境电商">#跨境电商</option>
+        <option value="面试准备">#面试准备</option>
+        <option value="工具技能">#工具技能</option>
+      </select>
+      <input type="number" id="entryDuration" placeholder="学了多久？" style="width:100px;" min="0" max="480">
+      <span style="font-size:13px;color:#8D7B68;">分钟</span>
+      <button class="btn" onclick="addEntry()">保存记录</button>
+    </div>
+  </div>
+
+  <!-- 日志列表 -->
+  <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;">📋 学习时间线</h3>
+  <div id="entryList">
+    <div class="timeline-empty">
+      <p>还没有学习记录</p>
+      <p style="font-size:13px;">用上面的输入框记下今天学了什么吧！</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="paw-divider">🐾 🐾 🐾 🐾 🐾</div>
+<div class="footer">🐱 小猫学运营 · 从零开始，每天进步一点点</div>
+
+<script>
+  // ===== 使用 data.js 统一数据层 =====
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('nav-open');
+  }
+
+  // 添加新记录
+  function addEntry() {
+    const content = document.getElementById('entryContent').value.trim();
+    const date = document.getElementById('entryDate').value;
+    const tag = document.getElementById('entryTag').value;
+    const duration = parseInt(document.getElementById('entryDuration').value) || 0;
+
+    if (!content) { showToast('请写点内容～'); return; }
+
+    addDiaryEntry({
+      id: Date.now(),
+      date: date || new Date().toISOString().split('T')[0],
+      content: content,
+      tag: tag,
+      duration: duration
+    });
+
+    document.getElementById('entryContent').value = '';
+    document.getElementById('entryDuration').value = '';
+    showToast('✅ 已保存！');
+    renderEntries();
+  }
+
+  // 删除记录
+  function deleteEntry(id) {
+    if (!confirm('确定要删除这条记录吗？')) return;
+    removeDiaryEntry(id);
+    showToast('已删除');
+    renderEntries();
+  }
+
+  // 渲染所有记录
+  function renderEntries() {
+    const entries = getDiaryEntries(); // data.js 同步函数
+    const container = document.getElementById('entryList');
+
+    document.getElementById('dTotal').textContent = entries.length;
+    document.getElementById('dDays').textContent = new Set(entries.map(e => e.date)).size;
+    document.getElementById('dMinutes').textContent = entries.reduce((sum, e) => sum + (e.duration || 0), 0);
+
+    if (entries.length === 0) {
+      container.innerHTML = '<div class="timeline-empty"><p>还没有学习记录</p><p style="font-size:13px;">用上面的输入框记下今天学了什么吧！</p></div>';
+      return;
+    }
+
+    let html = '';
+    entries.forEach(e => {
+      html += `
+        <div class="diary-entry">
+          <div class="entry-header">
+            <div>
+              <span class="entry-date">${e.date}</span>
+              ${e.duration ? '<span class="entry-date" style="margin-left:12px;">⏱ '+e.duration+'分钟</span>' : ''}
+              <span class="log-tag" style="margin-left:8px;">#${e.tag || '产品运营'}</span>
+            </div>
+            <button class="entry-delete" onclick="deleteEntry(${e.id})" title="删除">×</button>
+          </div>
+          <div class="entry-content">${e.content}</div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+  }
+
+  // 设置默认日期
+  document.getElementById('entryDate').value = new Date().toISOString().split('T')[0];
+
+  // ===== 初始化 =====
+  (async function init() {
+    if (typeof API !== 'undefined' && API.isLoggedIn && API.isLoggedIn()) {
+      await initAfterLogin();
+      const disp = document.getElementById('userDisplay');
+      if (disp) { disp.style.display = 'inline'; disp.textContent = '👤 ' + API.getEmail(); }
+    } else {
+      initPresetResources();
+    }
+    renderEntries();
+  })();
+</script>
+
+</body>
+</html>
